@@ -1,0 +1,464 @@
+/* ==========================================================================
+/* ==========================================================================
+   1. GLOBAL ARCHITECTURE & SYSTEM RESETS
+   ========================================================================== */
+body {
+  font-family: 'Inter', sans-serif;
+  /* CRITICAL CHANGE: Use background shorthand instead of background-color */
+  background: var(--bg-color); 
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+  margin: 0;
+  /* Smooth transition wrapper for gradient snaps */
+  transition: background 0.3s ease, color 0.3s ease; 
+}
+
+/* ==========================================================================
+   2. DYNAMIC JS LAYOUT HOOK TARGETS
+   ========================================================================== */
+body.theme-dark {
+  --bg-color: #030712;
+  --panel-bg: #0f172a;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-light {
+  --bg-color: #f9fafb;
+  --panel-bg: #ffffff;
+  --border: rgba(0, 0, 0, 0.08);
+}
+
+body.theme-gradient {
+  /* FIXED: Set via background shorthand property structure */
+  --bg-color: linear-gradient(to left, #10a71d, #ec1111);
+  --panel-bg: rgba(21, 23, 45, 0.8);
+  --border: rgba(139, 92, 246, 0.15);
+}
+/* ==========================================================================
+   2. CORE ARCHITECTURE RESETS
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ==========================================================================
+   3. SIDEBAR AND CONTENT FLOW
+   ========================================================================== */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--panel-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 20px;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.logo h1 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo p {
+  font-size: 10px;
+  opacity: 0.5;
+  letter-spacing: 2px;
+}
+
+.new-story-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.new-story-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-1px);
+}
+
+.sidebar-label {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.4;
+  letter-spacing: 1.5px;
+  margin-top: 10px;
+}
+
+.story-history {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-item {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.7;
+  transition: all 0.2s ease;
+}
+
+.story-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  opacity: 1;
+  padding-left: 16px;
+}
+
+/* ==========================================================================
+   4. MAIN CONSOLE & WORKSPACE
+   ========================================================================== */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.topbar {
+  height: 70px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  background: transparent;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.ai-status {
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #10b981;
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-size: 15px;
+}
+
+.scroll-container {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   5. WELCOME HERO & STREAM LOGS
+   ========================================================================== */
+.welcome-screen {
+  margin: auto;
+  text-align: center;
+  max-width: 800px;
+  padding: 40px 20px;
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #a78bfa;
+}
+
+.welcome-screen h2 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 25px;
+  letter-spacing: -1px;
+}
+
+.welcome-screen p {
+  font-size: 18px;
+  opacity: 0.6;
+  line-height: 1.8;
+}
+
+.chat-area {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 25px;
+}
+
+.user-message,
+.ai-message {
+  padding: 24px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  line-height: 1.8;
+  font-size: 16px;
+  animation: messageFade 0.3s ease-out forwards;
+}
+
+@keyframes messageFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user-message {
+  background: #2563eb;
+  color: white;
+  margin-left: auto;
+  max-width: 75%;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-message {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  max-width: 90%;
+  border-bottom-left-radius: 4px;
+}
+
+.ai-message h2 {
+  margin: 15px 0 10px 0;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+
+/* ==========================================================================
+   6. USER CONTROL PANELS & DIALOGS
+   ========================================================================== */
+.input-container {
+  padding: 25px;
+  background: transparent;
+}
+
+.input-box {
+  max-width: 1000px;
+  margin: auto;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.input-box textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  resize: none;
+  height: 44px;
+  font-size: 16px;
+  line-height: 24px;
+  padding: 10px 0;
+}
+
+.input-box button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.input-box button:hover {
+  transform: scale(1.05);
+}
+
+.profile-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.profile-panel {
+  width: 100%;
+  max-width: 440px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.profile-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.profile-header button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.profile-header button:hover {
+  opacity: 1;
+}
+
+.button-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.button-column button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.button-column button:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.settings-section h3 {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.4;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+.settings-row {
+  display: flex;
+  gap: 8px;
+}
+
+.settings-row button {
+  flex: 1;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.settings-row button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Ambient Backglow Overlays */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(250, 234, 5, 0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 4, 4, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}

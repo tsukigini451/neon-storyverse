@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON STORYVERSE</title>
+
+  <!-- Preconnect and Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome & Custom Stylesheets -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="icon" type="image/ico" href="favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-dark">
+
+  <!-- Aesthetic Visual Underlays -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Primary Application Wrapper Layout -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation Controls -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="favicon.png" alt="NEON Logo" />
+        <div>
+          <h1>NEON</h1>
+          <p>STORYVERSE</p>
+        </div>
+      </div>
+
+      <button id="newStoryBtn" class="new-story-btn" type="button">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span>New Story</span>
+      </button>
+
+      <div class="sidebar-label">RECENT STORIES</div>
+      <nav id="storyHistory" class="story-history" aria-label="Recent Story Navigation"></nav>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="ai-status" aria-hidden="true"></div>
+          <span>Narrative Engine Online</span>
+        </div>
+        <div class="topbar-right">
+          <!-- Interactive avatar toggle button -->
+          <button id="profileAvatar" class="profile-avatar" type="button" aria-haspopup="dialog" aria-controls="profileModal">
+            G
+          </button>
+        </div>
+      </header>
+
+      <!-- Central Content Dynamic Wrapper -->
+      <div class="scroll-container">
+        <section id="welcomeScreen" class="welcome-screen">
+          <div class="hero-badge">NEXT GEN STORY AI</div>
+          <h2>Create worlds from signal, shadows and memory.</h2>
+          <p>Espionage thrillers. Fantasy empires. Anime sagas. Neo noir mysteries. Superhero wars.</p>
+        </section>
+
+        <!-- Dynamic Output Stream Box -->
+        <section id="chatArea" class="chat-area" aria-live="polite"></section>
+      </div>
+
+      <!-- Actionable Console Input Box Container -->
+      <footer class="input-container">
+        <div class="input-box">
+          <textarea 
+            id="promptInput" 
+            placeholder="Describe your universe..." 
+            rows="1"
+            maxlength="2000"
+          ></textarea>
+          <button id="generateBtn" type="button" aria-label="Generate story text">
+            <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- PROFILE & SETTINGS MODAL DIALOG -->
+  <div id="profileModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="profile-panel">
+      <div class="profile-header">
+        <h2 id="modalTitle">PROFILE & SETTINGS</h2>
+        <button id="closeModalBtn" type="button" aria-label="Close settings window">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- FIXED: Added user meta card block displaying Name, Gmail ID, and Tokens Used -->
+      <div id="userCard" class="user-meta-card">
+        
+          <strong id="profileName">Guest Mode</strong>
+          <span id="profileEmail">Sign in to sync your universe</span>
+        </div>
+        <div class="token-tracker">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          <span>Tokens Used: <strong id="tokenCount">0</strong></span>
+        </div>
+      </div>
+
+      <div class="button-column">
+        <button id="googleLoginBtn" type="button">
+          <i class="fa-brands fa-google" aria-hidden="true"></i>
+          <span>Continue with Google</span>
+        </button>
+        <button id="guestBtn" type="button">
+          <i class="fa-solid fa-user-secret" aria-hidden="true"></i>
+          <span>Guest Mode</span>
+        </button>
+        <button id="logoutBtn" type="button">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+
+      <!-- Theme Controls -->
+      <div class="settings-section">
+        <h3>Background</h3>
+        <div class="settings-row">
+          <button id="darkModeBtn" type="button">Dark</button>
+          <button id="lightModeBtn" type="button">Light</button>
+          <button id="gradientModeBtn" type="button">Gradient</button>
+        </div>
+
+        <h3>Text Color</h3>
+        <div class="settings-row">
+          <button id="whiteTextBtn" type="button">Red</button>
+          <button id="blueTextBtn" type="button">Blue</button>
+          <button id="blackTextBtn" type="button">Black</button>
+        </div>
+
+        <h3>Answer Style</h3>
+        <div class="settings-row">
+          <button id="friendlyStyleBtn" type="button">Friendly</button>
+          <button id="professionalStyleBtn" type="button">Professional</button>
+          <button id="cinematicStyleBtn" type="button">Cinematic</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core ESM Script Implementation Entry Point -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

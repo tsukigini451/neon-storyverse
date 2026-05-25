@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/ico" href="favicon.ico" />
+  <title>NEON STORYVERSE — Initializing...</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    /* 🌌 Universe Space BG Simulation */
+    .universe {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #0e0514 0%, #020208 100%);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* LAYER 1: Tiny White Stars (Fast Moving) */
+    .stars {
+      position: absolute;
+      width: 1.5px;
+      height: 1.5px;
+      background: #ffffff;
+      border-radius: 50%;
+      /* Generates a dense field of white coordinates across the screen view */
+      box-shadow: 
+        15vw 10vh 0px #fff, 35vw 45vh 1px #fff, 75vw 20vh 0px #fff,
+        20vw 80vh 0px #fff, 60vw 65vh 1px #fff, 85vw 55vh 0px #fff,
+        45vw 15vh 0px #fff, 10vw 60vh 1px #fff, 70vw 75vh 0px #fff,
+        95vw 25vh 1px #fff, 30vw 90vh 0px #fff, 55vw 30vh 0px #fff;
+      animation: warpSpaceWhite 6s linear infinite;
+    }
+
+    /* LAYER 2: Vivid Crimson/Red Stars (Slower Moving for Deep Perspective) */
+    .universe::after {
+      content: "";
+      position: absolute;
+      width: 2.5px;
+      height: 2.5px;
+      background: #ff3333;
+      border-radius: 50%;
+      /* Generates a deep structural field of red stars */
+      box-shadow: 
+        5vw 25vh 2px #ff4444, 40vw 70vh 1px #ff3333, 80vw 40vh 3px #ff2222,
+        25vw 50vh 1px #ff4444, 65vw 15vh 2px #ff3333, 90vw 85vh 1px #ff5555,
+        50vw 95vh 2px #ff2222, 12vw 15vh 2px #ff3333, 78vw 80vh 1px #ff4444;
+      animation: warpSpaceRed 9s linear infinite;
+    }
+
+    /* 🚀 Hardware-Accelerated Warp Speeds for Depth Scaling */
+    @keyframes warpSpaceWhite {
+      0% { transform: translateZ(0px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateZ(600px) rotate(5deg); opacity: 0; }
+    }
+
+    @keyframes warpSpaceRed {
+      0% { transform: translateZ(0px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { transform: translateZ(400px) rotate(-3deg); opacity: 0; }
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #020208;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+      perspective: 1000px;
+    }
+
+    /* 🌌 Universe Space BG Simulation */
+    .universe {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #0a0b1e 0%, #020208 100%);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .stars {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 
+        10vw 20vh 2px #fff, 50vw 40vh 1px #fff, 80vw 15vh 3px #fff,
+        25vw 75vh 1px #fff, 65vw 85vh 2px #fff, 90vw 60vh 1px #fff,
+        40vw 10vh 2px #fff, 15vw 50vh 3px #fff, 75vw 70vh 1px #fff;
+      animation: warpSpace 4s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes warpSpace {
+      from { transform: translateZ(0px) scale(1); }
+      to { transform: translateZ(500px) scale(2); opacity: 0; }
+    }
+
+    /* ⚡ Lightning Flash Screen Overlay */
+    .lightning-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .flash-active {
+      animation: flashStrike 0.4s ease-out;
+    }
+
+    @keyframes flashStrike {
+      0%, 100% { opacity: 0; }
+      20%, 60% { opacity: 0.9; background: #e0f2fe; }
+      40% { opacity: 0.3; }
+    }
+
+    /* 🅰️ The Cinematic Letter "N" Wrapper */
+    .letter-container {
+      position: relative;
+      z-index: 5;
+      transform: scale(0);
+      opacity: 0;
+      filter: blur(10px);
+      animation: emergeLetter 2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+      animation-delay: 1s; /* Appears suddenly out of nowhere */
+    }
+
+    .letter-n {
+      font-size: 180px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 
+        0 0 10px rgba(139, 92, 246, 0.8),
+        0 0 30px rgba(139, 92, 246, 0.6),
+        0 0 60px rgba(79, 70, 229, 0.4);
+      position: relative;
+    }
+
+    @keyframes emergeLetter {
+      0% { transform: scale(0.2) rotate(-10deg); opacity: 0; filter: blur(20px); }
+      70% { transform: scale(1.1) rotate(2deg); opacity: 1; filter: blur(0px); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; filter: blur(0px); }
+    }
+
+    /* 💨 The Woosh Transportation Warp Effect */
+    .woosh-warp {
+      animation: wooshOut 0.8s cubic-bezier(0.7, 0, 0.84, 0) forwards !important;
+    }
+
+    @keyframes wooshOut {
+      0% { transform: scale(1); filter: blur(0px); opacity: 1; }
+      30% { transform: scale(0.8); filter: blur(2px); opacity: 0.8; }
+      100% { transform: scale(40); filter: blur(30px); opacity: 0; color: #8b5cf6; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="universe">
+    <div class="stars"></div>
+  </div>
+  <div id="flashOverlay" class="lightning-flash"></div>
+
+  <div id="neonCore" class="letter-container">
+    <h1 class="letter-n">N</h1>
+  </div>
+
+  <script>
+    const flashOverlay = document.getElementById("flashOverlay");
+    const neonCore = document.getElementById("neonCore");
+
+    // Audio Synth Synthesis (Generates a clean synth rumble, flash sound, and woosh directly in-browser)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playSound(freq, duration, type, vol) {
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (type === 'sawtooth') osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch(e) {}
+    }
+
+    // 1. Initialize space background ambient rumble sound
+    window.addEventListener('click', () => { audioCtx.resume(); }, { once: true });
+    setTimeout(() => playSound(60, 2, 'sine', 0.3), 200);
+
+    // 2. Trigger Lightning Flash Sound + Visually strike at 1 second marks
+    setTimeout(() => {
+      flashOverlay.classList.add("flash-active");
+      playSound(120, 0.4, 'triangle', 0.8); // Lightning crack sound
+    }, 1000);
+
+    // 3. Initiate the Woosh transportation mechanics at 3.5 seconds
+    setTimeout(() => {
+      neonCore.classList.add("woosh-warp");
+      document.body.style.transition = "background 0.6s ease";
+      document.body.style.background = "#8b5cf6"; // Screen flashes purple mid-warp
+      playSound(350, 0.7, 'sawtooth', 0.5); // Cinematic woosh sweep sound
+    }, 3500);
+
+    // 4. Transport the user to your main dashboard control console index system at 4.2 seconds
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 4200);
+  </script>
+</body>
+</html>
